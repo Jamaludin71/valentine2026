@@ -1,0 +1,602 @@
+/* ===================================
+   RESET & BASE STYLES
+   =================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Color Palette - Romantic Valentine Theme */
+  --primary-pink: #ff6b9d;
+  --primary-purple: #c44569;
+  --accent-gold: #f8b500;
+  --dark-bg: #1a0a1e;
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --text-light: #ffffff;
+  --text-pink: #ffb8d1;
+  --gradient-primary: linear-gradient(
+    135deg,
+    #667eea 0%,
+    #764ba2 50%,
+    #f093fb 100%
+  );
+  --gradient-card: linear-gradient(
+    135deg,
+    rgba(255, 107, 157, 0.1) 0%,
+    rgba(196, 69, 105, 0.1) 100%
+  );
+
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 6rem;
+
+  /* Transitions */
+  --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  background: var(--dark-bg);
+  color: var(--text-light);
+  line-height: 1.6;
+  overflow-x: hidden;
+  background: linear-gradient(to bottom, #0f0515, #1a0a1e, #2d1b3d);
+}
+
+/* ===================================
+   FLOATING HEARTS BACKGROUND
+   =================================== */
+.hearts-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: absolute;
+  font-size: 20px;
+  opacity: 0.6;
+  animation: floatUp 15s infinite ease-in;
+  filter: blur(1px);
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-100px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* ===================================
+   HERO SECTION
+   =================================== */
+.hero {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--gradient-primary);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="hearts" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><text x="50" y="50" font-size="30" fill="rgba(255,255,255,0.03)" text-anchor="middle">❤</text></pattern></defs><rect width="100" height="100" fill="url(%23hearts)"/></svg>');
+  animation: movePattern 20s linear infinite;
+}
+
+@keyframes movePattern {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 100px 100px;
+  }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: var(--spacing-md);
+  animation: fadeInUp 1s ease-out;
+}
+
+.hero-title {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 700;
+  margin-bottom: var(--spacing-sm);
+  background: linear-gradient(to right, #ffffff, #ffb8d1);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.hero-subtitle {
+  font-size: clamp(1.2rem, 3vw, 1.8rem);
+  color: var(--text-pink);
+  margin-bottom: var(--spacing-lg);
+  font-weight: 300;
+}
+
+.scroll-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-xs);
+  color: rgba(255, 255, 255, 0.8);
+  animation: bounce 2s infinite;
+}
+
+.scroll-indicator svg {
+  width: 24px;
+  height: 24px;
+}
+
+@keyframes bounce {
+  0%,
+  20%,
+  50%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  60% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===================================
+   TIMELINE CONTAINER
+   =================================== */
+.timeline-container {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-xl) var(--spacing-md);
+  z-index: 1;
+}
+
+.timeline-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: linear-gradient(
+    to bottom,
+    var(--primary-pink),
+    var(--primary-purple),
+    var(--primary-pink)
+  );
+  transform: translateX(-50%);
+  box-shadow: 0 0 20px var(--primary-pink);
+}
+
+/* ===================================
+   MEMORY ITEMS
+   =================================== */
+.memory-item {
+  position: relative;
+  margin-bottom: var(--spacing-lg);
+  opacity: 0;
+  transform: translateY(50px);
+  transition: var(--transition-smooth);
+}
+
+.memory-item.aos-animate {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.memory-item:nth-child(odd) .memory-content {
+  padding-right: 55%;
+}
+
+.memory-item:nth-child(even) .memory-content {
+  padding-left: 55%;
+}
+
+/* Timeline Dot */
+.memory-item::before {
+  content: "💝";
+  position: absolute;
+  left: 50%;
+  top: 30px;
+  transform: translateX(-50%);
+  font-size: 2rem;
+  z-index: 2;
+  filter: drop-shadow(0 0 10px var(--primary-pink));
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    transform: translateX(-50%) scale(1.2);
+  }
+}
+
+.memory-content {
+  position: relative;
+}
+
+.memory-date {
+  font-family: "Playfair Display", serif;
+  font-size: 1.1rem;
+  color: var(--accent-gold);
+  margin-bottom: var(--spacing-sm);
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+/* ===================================
+   MEMORY CARDS - GLASSMORPHISM
+   =================================== */
+.memory-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  transition: var(--transition-smooth);
+  position: relative;
+}
+
+.memory-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--gradient-card);
+  opacity: 0;
+  transition: var(--transition-smooth);
+  z-index: 0;
+}
+
+.memory-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 60px rgba(255, 107, 157, 0.3);
+  border-color: rgba(255, 107, 157, 0.3);
+}
+
+.memory-card:hover::before {
+  opacity: 1;
+}
+
+.memory-image {
+  position: relative;
+  width: 100%;
+  height: 350px;
+  overflow: hidden;
+}
+
+.memory-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: var(--transition-smooth);
+}
+
+.memory-card:hover .memory-image img {
+  transform: scale(1.1);
+}
+
+.image-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.7));
+  opacity: 0.5;
+  transition: var(--transition-smooth);
+}
+
+.memory-card:hover .image-overlay {
+  opacity: 0.3;
+}
+
+.memory-text {
+  position: relative;
+  padding: var(--spacing-md);
+  z-index: 1;
+}
+
+.memory-text h3 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.8rem;
+  margin-bottom: var(--spacing-sm);
+  color: var(--text-light);
+  font-weight: 600;
+}
+
+.memory-text p {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+/* ===================================
+   FOOTER
+   =================================== */
+.footer {
+  position: relative;
+  padding: var(--spacing-xl) var(--spacing-md);
+  text-align: center;
+  background: linear-gradient(to top, rgba(196, 69, 105, 0.15), transparent);
+  z-index: 1;
+}
+
+.footer-content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.footer-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--card-border);
+  border-radius: 30px;
+  padding: var(--spacing-lg);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition-smooth);
+}
+
+.footer-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--gradient-card);
+  opacity: 0.5;
+  z-index: 0;
+}
+
+.footer-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 45px rgba(255, 107, 157, 0.4);
+  border-color: rgba(255, 107, 157, 0.3);
+}
+
+.footer-hearts {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+  position: relative;
+  z-index: 1;
+}
+
+.footer-heart {
+  font-size: 2rem;
+  animation: floatHeart 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 10px var(--primary-pink));
+}
+
+.footer-heart:nth-child(1) {
+  animation-delay: 0s;
+}
+
+.footer-heart:nth-child(2) {
+  animation-delay: 1s;
+}
+
+.footer-heart:nth-child(3) {
+  animation-delay: 2s;
+}
+
+@keyframes floatHeart {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-10px) scale(1.1);
+  }
+}
+
+.love-message {
+  font-family: "Playfair Display", serif;
+  font-size: 1.4rem;
+  color: var(--primary-pink);
+  margin-bottom: var(--spacing-md);
+  font-weight: 600;
+  position: relative;
+  z-index: 1;
+  text-shadow: 0 0 20px rgba(255, 107, 157, 0.3);
+}
+
+.footer-divider {
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(to right, 
+    transparent, 
+    var(--primary-pink), 
+    var(--accent-gold),
+    var(--primary-pink),
+    transparent
+  );
+  margin: var(--spacing-md) auto;
+  border-radius: 2px;
+  position: relative;
+  z-index: 1;
+  animation: shimmerDivider 3s infinite;
+}
+
+@keyframes shimmerDivider {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleX(1.2);
+  }
+}
+
+.credit-text {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 400;
+  position: relative;
+  z-index: 1;
+  letter-spacing: 0.5px;
+  font-style: italic;
+}
+
+.instruction-text {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 300;
+}
+
+/* ===================================
+   RESPONSIVE DESIGN
+   =================================== */
+@media (max-width: 768px) {
+  .timeline-line {
+    left: 30px;
+  }
+
+  .memory-item:nth-child(odd) .memory-content,
+  .memory-item:nth-child(even) .memory-content {
+    padding-left: 80px;
+    padding-right: 0;
+  }
+
+  .memory-item::before {
+    left: 30px;
+  }
+
+  .hero-title {
+    font-size: 3rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.2rem;
+  }
+
+  .memory-image {
+    height: 250px;
+  }
+
+  .memory-text h3 {
+    font-size: 1.5rem;
+  }
+
+  .memory-text p {
+    font-size: 0.95rem;
+  }
+
+  .footer-card {
+    padding: var(--spacing-md);
+  }
+
+  .footer-hearts {
+    gap: var(--spacing-sm);
+  }
+
+  .footer-heart {
+    font-size: 1.5rem;
+  }
+
+  .love-message {
+    font-size: 1.2rem;
+  }
+
+  .credit-text {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .timeline-container {
+    padding: var(--spacing-md) var(--spacing-sm);
+  }
+
+  .memory-text {
+    padding: var(--spacing-sm);
+  }
+
+  .love-message {
+    font-size: 1.2rem;
+  }
+}
+
+/* ===================================
+   LOADING ANIMATION
+   =================================== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+body {
+  animation: fadeIn 0.5s ease-in;
+}
